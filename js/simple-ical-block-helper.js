@@ -120,10 +120,10 @@ window.simpleIcalBlockF = {...(window.simpleIcalBlockF || {}), ...{
 			method: 'POST', 
 			data: [], 
 		}).then((res) => {
-			console.log('getSibLayouts: succes content: ');
+//			console.log('getSibLayouts: succes content: ');
 //			console.log(res.content);
 			this.sibLayoutOps.splice(0,this.sibLayoutOps.length, ...res.content );
-			console.log(this.sibLayoutOps );
+//			console.log(this.sibLayoutOps );
 			this.sibOpsCacheTime = Date.now();
 		}).catch((error) => {
 			console.log('getSibLayouts error:');
