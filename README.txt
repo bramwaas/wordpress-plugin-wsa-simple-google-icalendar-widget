@@ -6,7 +6,7 @@ Tags: Google Calendar, iCal, Events, Block, Calendar
 Requires at least: 5.9   
 Tested up to: 7.2  
 Requires PHP: 7.4   
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GPLv2 or later   
 License URI: http://www.gnu.org/licenses/gpl-2.0.html   
     
@@ -260,6 +260,7 @@ This project is licensed under the [GNU GPL](http://www.gnu.org/licenses/old-lic
 * require WP 5.9 so that I can remove older code.         
 
 == Changelog ==
+* 3.3.1 after issue 'Latest update kills DilloLatest update kills Dillo' (caused by alway using REST/javascript) reported by @gozob only use render_ph_block when necessary.
 * 3.3.0 added property URL in link tag for summary, simplified switch for processing properties and added property URL in IcsParser. Simplify code by  
  using the same content on both the server side and the client side. The title is part of the content and is rendered via JavaScript, exactly as it would be in a server-side block.   
 * 3.2.1 issue GLOB_BRACE not present on musl #59 by surkum on github, GLOB_BRACE not present in system not based on glibc, Surkum's suggestion adopted. 
