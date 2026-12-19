@@ -494,7 +494,12 @@ class SimpleicalHelper
      */
     static function render_blockv2($block_attributes, $content = null, $block = null)
     {
-        return wp_kses(SimpleicalHelper::render_block($block_attributes),'post');
+        if ('rest_ph' == $attributes['wptype']){
+            echo wp_kses(SimpleicalHelper::render_ph_block($attributes),'post');
+        }else {
+            echo wp_kses(SimpleicalHelper::render_block($attributes),'post');
+        }
+        
     }
     
     /**
