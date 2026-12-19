@@ -21,7 +21,6 @@ namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
 defined('ABSPATH') or die ('Restricted access');
 
-//echo '<h2> wptype = ' .$attributes['wptype']. '</h2>';
 if ('rest_ph' == $attributes['wptype']){
     echo wp_kses(SimpleicalHelper::render_ph_block($attributes),'post');
 }else {
