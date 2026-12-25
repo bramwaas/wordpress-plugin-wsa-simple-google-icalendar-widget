@@ -9,7 +9,7 @@
  * @link https://github.com/bramwaas/wordpress-plugin-wsa-simple-google-calendar-widget
  * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Gutenberg Block functions since v2.1.2 also used for widget.
- * Version: 3.3.1
+ * Version: 3.3.2
  * 2.6.0 improve security by following Plugin Check recommendations; Moved functions common with Joomla to top.
  rename SimpleicalBlock to SimpleicalHelper and register widget in this class.
  Replace echo by $secho in &$secho param a.o. in display_block, to simplify escaping output by replacing multiple echoes by one.
@@ -29,6 +29,7 @@
  * 3.3.0 Simplify code by using the same content on both the server side and the client side.
  The title is part of the content and is rendered via JavaScript, exactly as it would be in a server-side block.
  * 3.3.1 only use render_ph_block when necessary (wp_type = 'rest_ph') so no reason to reassign wp_type.
+ * 3.3.2 stricter validation of lay-out include files. Only accept names that are available in the designated layout folders.
  */
 namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
@@ -245,8 +246,7 @@ class SimpleicalHelper
     /**
      * In this function we are searching for (an override) template file (also called layout) in the theme etc or default in the plugin
      * It searches for the template file within the SIB_SLU ('simple-google-calendar-widget') directory, checking the following locations in order:
-     * 1.
-     * the active theme templates directory;
+     * 1. the active theme templates directory;
      * 2. the parent theme templates directory (if a child theme is in use);
      * 3. wp-includes//theme-compat/;
      * 4. the plugin directory/tmpl.
@@ -261,7 +261,7 @@ class SimpleicalHelper
      */
     static function getLayoutPath($layout = 'default')
     {
-        self::getLayoutFiles();
+        $lfns = self::getLayoutFiles();
         $template_names[] = $layout . '.php';
         if ('default' != $layout)
             $template_names[] = 'default.php';

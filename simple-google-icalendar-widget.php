@@ -9,7 +9,7 @@
  Requires at least: 5.9
  Requires PHP:  7.4
  Text Domain:  simple-google-icalendar-widget
- 20261219
+ 20261225
  *   bw 20240125 v2.3.0 v2 dir for older versions eg block.json version 2 for WP6.3 - Extra save instance/attributes in option 'simple_ical_block_attrs', like in standaard
  *      wp-widget in array with sibid as index so that the attributes are available for REST call.
  *   bw 20240509 v2.4.1 added defaults to all used keys of $args to solve issue 'PHP warnings' of johansam on support forum. Undefined array key “classname” in .../simple-google-icalendar-widget.php on line 170
@@ -23,8 +23,10 @@
  *   bw 20260720 v3.1.2 Repaired error missing title introduced in version 3.1.0.
  *   bw 20260727 v3.1.3 Added optional legacy widget with no namespace.
  *   bw 20260820 v3.2.0 Working with overridable templates, similar to Joomla module. Requires WP5.9 (was 5.3)
- *   bw 20260910 v3.2.1 issue GLOB_BRACE not present on musl #59 by surkum on github, GLOB_BRACE not present in system not based on glibc, Surkum's suggestion adopted. 
- *   bw 20261219 v3.3.1 only use render_ph_block when necessary 
+ *   bw 20260910 v3.2.1 issue GLOB_BRACE not present on musl #59 by surkum on github, GLOB_BRACE not present in system not based on glibc, Surkum's suggestion adopted.
+ *   bw 20261219 v3.3.1 only use render_ph_block when necessary
+ *   bw 20261225 v3.3.2 stricter validation of lay-out include files.
+ 
  */
 namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
@@ -91,47 +93,46 @@ function create_admin_menu_pages()
         'simple_ical_info_page'
     ));
 }
-    /**
-     * enqueue scripts for use in client REST view
-     * for v 6.3 up args array strategy = defer, else in_footer = that array is casted to boolean true.
-     */
-    function enqueue_view_script()
-    {
-        wp_enqueue_script('simplegoogleicalenderwidget-simple-ical-block-view-script', plugins_url('/js/simple-ical-block-view.js', __FILE__), [], '3.2.0-' . filemtime(plugin_dir_path(__FILE__) . 'js/simple-ical-block-view.js'),
-            ['strategy' => 'defer' ]);
-        wp_add_inline_script('simplegoogleicalenderwidget-simple-ical-block-view-script', '(window.simpleIcalBlock=window.simpleIcalBlock || {}).restRoot = "' . get_rest_url() . '"', 'before');
+/**
+ * enqueue scripts for use in client REST view
+ * for v 6.3 up args array strategy = defer, else in_footer = that array is casted to boolean true.
+ */
+function enqueue_view_script()
+{
+    wp_enqueue_script('simplegoogleicalenderwidget-simple-ical-block-view-script', plugins_url('/js/simple-ical-block-view.js', __FILE__), [], '3.2.0-' . filemtime(plugin_dir_path(__FILE__) . 'js/simple-ical-block-view.js'),
+        ['strategy' => 'defer' ]);
+    wp_add_inline_script('simplegoogleicalenderwidget-simple-ical-block-view-script', '(window.simpleIcalBlock=window.simpleIcalBlock || {}).restRoot = "' . get_rest_url() . '"', 'before');
+}
+/**
+ * enqueue bootstrap scripts and css for collapse (in footer to load it only when 'add_collapse_code' is true)
+ * for v 6.3 up args array strategy = defer, else in_footer = that array is casted to boolean true.
+ */
+function enqueue_bs_scripts()
+{
+    wp_enqueue_script('simplegoogleicalenderwidget-collapse-bundle-script', plugins_url('/vendor/bs/js/collapse.bundle.js', __FILE__),
+        [],
+        '5.3.3-' . filemtime(plugin_dir_path(__FILE__) . 'vendor/bs/js/collapse.bundle.js'),
+        ['strategy' => 'defer' ]);
+    wp_enqueue_style('simplegoogleicalenderwidget-collapse-style', plugins_url('/vendor/bs/css/collapse.css', __FILE__),
+        [],
+        '5.3.3-' . filemtime(plugin_dir_path(__FILE__) . 'vendor/bs/css/collapse.css'),
+        'all');
+}
+/**
+ * enqueue scripts for use in admin v2
+ * for v 6.3 up args array strategy = defer, else in_footer = that array is casted to boolean true.
+ */
+function enqueue_editor_helper_script($hook_suffix = null)
+{
+    wp_enqueue_script('simplegoogleicalenderwidget-helper', plugins_url('/js/simple-ical-block-helper.js', __FILE__), [], '3.2.0-' . filemtime(plugin_dir_path(__FILE__) . 'js/simple-ical-block-helper.js'),
+        );
+}
+/**
+ * Enqueue block content assets but only in the Editor.
+ */
+function enqueue_bs_block_assets() {
+    if ( is_admin() ) {
+        enqueue_bs_scripts();
     }
-    /**
-     * enqueue bootstrap scripts and css for collapse (in footer to load it only when 'add_collapse_code' is true)
-     * for v 6.3 up args array strategy = defer, else in_footer = that array is casted to boolean true.
-     */
-    function enqueue_bs_scripts()
-    {
-        wp_enqueue_script('simplegoogleicalenderwidget-collapse-bundle-script', plugins_url('/vendor/bs/js/collapse.bundle.js', __FILE__),
-            [],
-            '5.3.3-' . filemtime(plugin_dir_path(__FILE__) . 'vendor/bs/js/collapse.bundle.js'),
-            ['strategy' => 'defer' ]);
-        wp_enqueue_style('simplegoogleicalenderwidget-collapse-style', plugins_url('/vendor/bs/css/collapse.css', __FILE__),
-            [],
-            '5.3.3-' . filemtime(plugin_dir_path(__FILE__) . 'vendor/bs/css/collapse.css'),
-            'all');
-    }
-    /**
-     * enqueue scripts for use in admin v2
-     * for v 6.3 up args array strategy = defer, else in_footer = that array is casted to boolean true.
-     */
-    function enqueue_editor_helper_script($hook_suffix = null)
-    {
-        wp_enqueue_script('simplegoogleicalenderwidget-helper', plugins_url('/js/simple-ical-block-helper.js', __FILE__), [], '3.2.0-' . filemtime(plugin_dir_path(__FILE__) . 'js/simple-ical-block-helper.js'),
-            );
-    }
-    /**
-     * Enqueue block content assets but only in the Editor.
-     */
-    function enqueue_bs_block_assets() {
-        if ( is_admin() ) {
-            enqueue_bs_scripts();
-        }
-    }
-    add_action ('widgets_init', array (__NAMESPACE__ .'\SimpleicalHelper','simple_ical_widget')  );
-   
+}
+add_action ('widgets_init', array (__NAMESPACE__ .'\SimpleicalHelper','simple_ical_widget')  );
