@@ -10,8 +10,9 @@
  * @link https://github.com/bramwaas/wordpress-plugin-wsa-simple-google-calendar-widget
  * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Gutenberg Block functions since v2.1.2 also used for widget.
- * Version: 3.2.0
+ * Version: 3.3.0
  * 3.2.0 first Created as a copy of display_block, later changed to start-with-summary with additional comments.
+ *  3.3.0 added property URL in link tag for summary  
  */
 // no direct access
 defined('ABSPATH') or die ('Restricted access');
@@ -104,7 +105,12 @@ use WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget\SimpleicalHelper;
                     $secho .= '<details class="ical_details' . $sflgia . '" id="' . $itemid . '">';
                 }
                 
-                $secho .= '<' . $block_attributes['tag_sum'] . ' class="ical_summary' . $sflgia . (('a' == $block_attributes['tag_sum']) ? '" data-toggle="collapse" data-bs-toggle="collapse" href="#' . $itemid . '" aria-expanded="false" aria-controls="' . $itemid . '">' : '">');
+                $secho .= '<' . $block_attributes['tag_sum'] . ' class="ical_summary' . $sflgia
+                . (('a' == $block_attributes['tag_sum']) ?
+                    (('URL' == $block_attributes['tag_sum_a1'] ) ?
+                        ('" href="' . (empty($e->url)?'#!'  :$e->url .'" target="_blank'))
+                        :'" data-toggle="collapse" data-bs-toggle="collapse" href="#' . $itemid . '" aria-expanded="false" aria-controls="' . $itemid)
+                    :''). '">';
                 $secho .= $evdtsum;
                 if (! empty($e->summary)) {
                     $secho .= str_replace("\n", '<br>', $e->summary);
@@ -112,7 +118,7 @@ use WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget\SimpleicalHelper;
                 $secho .= '</' . $block_attributes['tag_sum'] . '>' . $cat_list;
                 
                 if ('summary' != $block_attributes['tag_sum']) {
-                    $secho .= '<div class="ical_details' . $sflgia . (('a' == $block_attributes['tag_sum']) ? ' collapse' : '') . '" id="' . $itemid . '">';
+                    $secho .= '<div class="ical_details' . $sflgia . (('a' == $block_attributes['tag_sum'] && 'URL' != $block_attributes['tag_sum_a1']) ? ' collapse' : '') . '" id="' . $itemid . '">';
                 }
 // description                
                 if (! empty($e->description) && trim($e->description) > '' && $excerptlength !== 0) {
@@ -152,7 +158,7 @@ use WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget\SimpleicalHelper;
         } else {
             $secho .= $block_attributes['no_events'];
         }
-        $secho .= '<br class="clear v320 default" />';
+        $secho .= '<br class="clear v330 default" />';
 }
 /* end display_block */
 

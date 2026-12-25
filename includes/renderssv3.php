@@ -12,7 +12,8 @@
  * $content (string): The block default content.
  * $block (WP_Block): The block instance.
  * 
- * version 3.0.0
+ * version 3.3.1
+ * 3.3.1 only use render_ph_block when necessary.
  * 2.6.0 escape output, use namespace
   * 2.4.3 created to replace render_callback option in server side register_block_type    
  */
@@ -20,4 +21,8 @@ namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
 defined('ABSPATH') or die ('Restricted access');
 
-echo wp_kses(SimpleicalHelper::render_block($attributes),'post');
+if ('rest_ph' == $attributes['wptype']){
+    echo wp_kses(SimpleicalHelper::render_ph_block($attributes),'post');
+}else {
+    echo wp_kses(SimpleicalHelper::render_block($attributes),'post');
+}
