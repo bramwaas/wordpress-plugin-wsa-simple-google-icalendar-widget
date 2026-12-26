@@ -270,7 +270,6 @@ class SimpleicalHelper
             }
         }
         $template_names[] = 'default.php';
-		echo '<h4>' . print_r($template_names, true) . '</h4>';
         foreach ((array) $template_names as $template_name) {
             if (! $template_name) {
                 continue;
