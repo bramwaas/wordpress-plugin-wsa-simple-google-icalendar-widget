@@ -261,25 +261,28 @@ class SimpleicalHelper
      */
     static function getLayoutPath($layout = 'default')
     {
-        $lfns = self::getLayoutFiles();
-        $template_names[] = $layout . '.php';
-        if ('default' != $layout)
-            $template_names[] = 'default.php';
+        if ((array_search( $layout, array_column(self::getLayoutFiles(), 'value')) === false)
+        || ('rest_ph/rest_client_placeholder' === $layout)) {
+            $template_names[] = $layout . '.php';
+            if ('default' != $layout) $template_names[] = 'default.php';
+        } else {
+            $layout = 'default';
+        }
             
-            foreach ((array) $template_names as $template_name) {
-                if (! $template_name) {
-                    continue;
-                }
-                foreach (self::getLayoutDirs() as $dir) {
-                    //                if ('rest' == substr($layout, 0, 4)) Log::log(Log::NOTICE, 'glp:' . $dir . $template_name );
-                    if (file_exists($dir . $template_name)) {
-                        return $dir . $template_name;
-                        break;
-                    }
+        foreach ((array) $template_names as $template_name) {
+            if (! $template_name) {
+                continue;
+            }
+            foreach (self::getLayoutDirs() as $dir) {
+                $lp = realpath($dir . $template_name);
+                if ($lp && file_exists($lp)) {
+                    return $lp;
+                    break 2;
                 }
             }
-            Log::log(Log::ERROR, '404 ' . SIB_TEMPLATES_DIR . 'default.php not found; plugin incomplete.');
-            return SIB_TEMPLATES_DIR . 'error.php';
+        }
+        Log::log(Log::ERROR, '404 ' . SIB_TEMPLATES_DIR . 'default.php not found; plugin incomplete.');
+        return realpath(SIB_TEMPLATES_DIR . 'error.php');
     }
     /**
      * Get an array of layout unique file names in layout path directories. In this function we are searching for (an override) template file (also called layout) in the theme etc or default in the plugin
