@@ -26,7 +26,7 @@ if (! empty($block_attributes['title'])) {
     $secho .= $titlenode;
 }
 $secho .= '<p> 404 ';
-$secho .= __('Processing', 'simple-google-icalendar-widget');
+$secho .= __('Processing,  plugin incomplete', 'simple-google-icalendar-widget');
 $secho .= '</p>';
 $secho .= $block_attributes['after_widget'];
 

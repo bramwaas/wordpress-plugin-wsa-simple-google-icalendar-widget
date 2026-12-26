@@ -261,24 +261,22 @@ class SimpleicalHelper
      */
     static function getLayoutPath($layout = 'default')
     {
-        if ((array_search( $layout, array_column(self::getLayoutFiles(), 'value')) === false)
-        || ('rest_ph/rest_client_placeholder' === $layout)) {
-            $template_names[] = $layout . '.php';
-            if ('default' != $layout) $template_names[] = 'default.php';
-        } else {
-            $layout = 'default';
+        $template_names[] = [];
+        if (is_string($layout)) {
+            $layout = strtolower($layout);
+            if (validate_file( $layout, array_column(self::getLayoutFiles(), 'value'))
+            || ('rest_ph/rest_client_placeholder' === $layout)) {
+                $template_names[] = $layout . '.php';
+            }
         }
-            
+        $template_names[] = 'default.php';
         foreach ((array) $template_names as $template_name) {
             if (! $template_name) {
                 continue;
             }
             foreach (self::getLayoutDirs() as $dir) {
                 $lp = realpath($dir . $template_name);
-                if ($lp && file_exists($lp)) {
-                    return $lp;
-                    break 2;
-                }
+                if ($lp) return $lp;
             }
         }
         Log::log(Log::ERROR, '404 ' . SIB_TEMPLATES_DIR . 'default.php not found; plugin incomplete.');
