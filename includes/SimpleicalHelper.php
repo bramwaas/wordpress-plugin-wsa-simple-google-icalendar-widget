@@ -259,15 +259,12 @@ class SimpleicalHelper
      *
      * @since 3.2.0
      */
-    static function getLayoutPath($layout = 'default')
+    static function getLayoutPath(string $layout = 'default')
     {
-        unset($template_names);
-        if (is_string($layout)) {
-            $layout = strtolower($layout);
-            if (0 == validate_file( $layout, array_column(self::getLayoutFiles(), 'value'))
-            || ('rest_ph/rest_client_placeholder' === $layout)) {
-                $template_names[] = $layout . '.php';
-            }
+        $layout = strtolower($layout);
+        if (0 == validate_file( $layout, array_column(self::getLayoutFiles(), 'value'))
+        || ('rest_ph/rest_client_placeholder' === $layout)) {
+            $template_names[] = $layout . '.php';
         }
         $template_names[] = 'default.php';
         foreach ((array) $template_names as $template_name) {
