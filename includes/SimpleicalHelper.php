@@ -182,40 +182,40 @@ class SimpleicalHelper
         }
         $titlenode = '<' . $block_attributes['tag_title']
         .' class="widget-title block-title" data-sib-t="true">'
-            . $block_attributes['title']
-            . '</' . $block_attributes['tag_title'] . '>';
-            
-            $secho = '';
-            $wrapperattr = 'class="wp-block-simplegoogleicalenderwidget-simple-ical-block"'; // hardcoded untill (is_wp_version_compatible('5.6')) ? get_block_wrapper_attributes() : '';
-            if (! empty($block_attributes['tag_sum'])) {
-                $l = explode(' ', $block_attributes['tag_sum'], 2);
-                $block_attributes['tag_sum'] = $l[0];
-                $block_attributes['tag_sum_a1'] = trim(($l[1]) ?? '');
-            }
-            switch ($block_attributes['wptype']) {
-                case 'block':
-                case 'ssr':
-                    // Block rendered serverside, or in admin via serversiderenderer
-                    $secho .= sprintf($block_attributes['before_widget'], ($block_attributes['anchorId'] . '" data-sib-id="' . $block_attributes['sibid']), $wrapperattr);
-                    if (! empty($block_attributes['title'])) {
-                        $secho .= $titlenode;
-                    }
-                    // more includes possible when more intances of the block are on the same page.
-                    require self::getLayoutPath($block_attributes['sib_layout']);
-                    $secho .= $block_attributes['after_widget'];
-                    break;
-                case 'REST':
-                    if (! empty($block_attributes['title'])) {
-                        $secho .= $titlenode;
-                    }
-                case 'rest_ph':
-                    // more includes possible when more intances of the block are on the same page.
-                    require self::getLayoutPath($block_attributes['sib_layout']);
-                    break;
-                default:
-                    $secho .= "<!-- unknown wptype:" . $block_attributes['wptype'] . "-->" . PHP_EOL;
-            }
-            return $secho;
+        . $block_attributes['title']
+        . '</' . $block_attributes['tag_title'] . '>';
+        
+        $secho = '';
+        $wrapperattr = 'class="wp-block-simplegoogleicalenderwidget-simple-ical-block"'; // hardcoded untill (is_wp_version_compatible('5.6')) ? get_block_wrapper_attributes() : '';
+        if (! empty($block_attributes['tag_sum'])) {
+            $l = explode(' ', $block_attributes['tag_sum'], 2);
+            $block_attributes['tag_sum'] = $l[0];
+            $block_attributes['tag_sum_a1'] = trim(($l[1]) ?? '');
+        }
+        switch ($block_attributes['wptype']) {
+            case 'block':
+            case 'ssr':
+                // Block rendered serverside, or in admin via serversiderenderer
+                $secho .= sprintf($block_attributes['before_widget'], ($block_attributes['anchorId'] . '" data-sib-id="' . $block_attributes['sibid']), $wrapperattr);
+                if (! empty($block_attributes['title'])) {
+                    $secho .= $titlenode;
+                }
+                // more includes possible when more intances of the block are on the same page.
+                require self::getLayoutPath($block_attributes['sib_layout']);
+                $secho .= $block_attributes['after_widget'];
+                break;
+            case 'REST':
+                if (! empty($block_attributes['title'])) {
+                    $secho .= $titlenode;
+                }
+            case 'rest_ph':
+                // more includes possible when more intances of the block are on the same page.
+                require self::getLayoutPath($block_attributes['sib_layout']);
+                break;
+            default:
+                $secho .= "<!-- unknown wptype:" . $block_attributes['wptype'] . "-->" . PHP_EOL;
+        }
+        return $secho;
     }
     /**
      * Save attributes for use in creating REST content and render the placeholder layout content for the REST block.

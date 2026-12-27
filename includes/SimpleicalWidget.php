@@ -6,7 +6,7 @@
  *
  * @package Simple Google iCalendar Block
  * @author Bram Waasdorp <bram@waasdorpsoekhan.nl>
- * @copyright Copyright (c) 2024 - 2026, Bram Waasdorp
+ * @copyright Copyright (c) 2024 - 2027, Bram Waasdorp
  * 
  * 2.6.0 in a separate class with namespace since 2.6.0 no underscores in classname. SimpleicalBlock => SimpleicalHelper
  * Replace echo by $secho a.o. in widget(), to simplify escaping output by replacing multiple echoes by one.
@@ -20,6 +20,7 @@
  * 3.1.4 remove single htmlspecialchars validation that broke url with & in it .
  * 3.2.0 layout options from getLayoutFiles().  
  * 3.3.0 added property URL in tag for summary  
+ * 3.3.2
  */
 namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
@@ -60,6 +61,8 @@ class SimpleicalWidget extends \WP_Widget
         public function widget($args, $block_attributes)
         {
             $secho = '';
+            $wrapperattr = '';
+            $titlenode = '';
             $args = array_merge(['before_widget' => '',
                 'before_title' => '<h3 class="widget-title block-title">',
                 'after_title' => '<h3 class="widget-title block-title">',
