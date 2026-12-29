@@ -17,7 +17,7 @@
  *   bw 20260820 v3.2.0 Working with overridable templates, similar to Joomla module. Requires WP5.9 (was 5.3)
  *   bw 20260910 v3.2.1 issue GLOB_BRACE not present on musl #59 by surkum on github, GLOB_BRACE not present in system not based on glibc, Surkum's suggestion adopted.
  *   bw 20261219 v3.3.1 only use render_ph_block when necessary
- *   bw 20261225 v3.3.2 stricter validation of lay-out include files.
+ *   bw 20261229 v3.3.2 stricter validation of lay-out include files.
  
  */
 namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
@@ -116,8 +116,10 @@ function enqueue_bs_scripts()
  */
 function enqueue_editor_helper_script($hook_suffix = null)
 {
-    wp_enqueue_script('simplegoogleicalenderwidget-helper', plugins_url('/js/simple-ical-block-helper.js', __FILE__), [], '3.2.0-' . filemtime(plugin_dir_path(__FILE__) . 'js/simple-ical-block-helper.js'),
-        );
+    wp_enqueue_script('simplegoogleicalenderwidget-helper', plugins_url('/js/simple-ical-block-helper.js', __FILE__),
+        [],
+        '3.2.0-' . filemtime(plugin_dir_path(__FILE__) . 'js/simple-ical-block-helper.js'),
+        ['strategy' => 'defer' ]);
 }
 /**
  * Enqueue block content assets but only in the Editor.
