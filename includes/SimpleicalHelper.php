@@ -277,7 +277,7 @@ class SimpleicalHelper
             }
         }
         Log::log(Log::ERROR, '404 ' . SIB_TEMPLATES_DIR . 'default.php not found; plugin incomplete.');
-        return realpath(SIB_TEMPLATES_DIR . 'error.php');
+        return false;
     }
     /**
      * Get an array of layout unique file names in layout path directories. In this function we are searching for (an override) template file (also called layout) in the theme etc or default in the plugin
