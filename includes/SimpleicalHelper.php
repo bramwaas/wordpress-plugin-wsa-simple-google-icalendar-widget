@@ -290,13 +290,12 @@ class SimpleicalHelper
      */
     static function getLayoutFiles()
     {
-        // Translations of default layout names, only used to create translations for names that are in variables. Does it work ???
-        $defaultLayoutsTranslations = [ __('Default', 'simple-google-icalendar-widget'),
-            __('Startdate higher level', 'simple-google-icalendar-widget'),
-            __('Start with summary', 'simple-google-icalendar-widget'),
-            __('Old style', 'simple-google-icalendar-widget'),
+        // Translations of known default layout names.
+        $defaultLayoutsTranslations = ['default' => __('Default', 'simple-google-icalendar-widget'),
+            'startdate-higher-level' => __('Startdate higher level', 'simple-google-icalendar-widget'),
+            'start-with-summary' => __('Start with summary', 'simple-google-icalendar-widget'),
+            'old-style' => __('Old style', 'simple-google-icalendar-widget'),
         ];
-        
         $fnames = [];
         $lfns=[];
         //        $dirlst = implode(',', self::getLayoutDirs());
@@ -314,7 +313,7 @@ class SimpleicalHelper
             if (false === strrpos($key,'_')) {
                 $obj = new \stdClass;
                 $obj->value = $key;
-                $obj->label = __(ucfirst(strtr($key, ['-' => ' '])),'simple-google-icalendar-widget');
+                $obj->label = $defaultLayoutsTranslations[strtolower($key)] ?? (ucfirst(strtr($key, ['-' => ' '])));
                 $lfns[] = $obj;
             }
         }
