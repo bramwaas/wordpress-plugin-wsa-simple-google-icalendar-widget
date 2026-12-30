@@ -9,7 +9,7 @@
  * @link https://github.com/bramwaas/wordpress-plugin-wsa-simple-google-calendar-widget
  * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Gutenberg Block functions since v2.1.2 also used for widget.
- * Version: 3.3.2
+ * Version: 3.3.2 20261230
  * 2.6.0 improve security by following Plugin Check recommendations; Moved functions common with Joomla to top.
  rename SimpleicalBlock to SimpleicalHelper and register widget in this class.
  Replace echo by $secho in &$secho param a.o. in display_block, to simplify escaping output by replacing multiple echoes by one.
@@ -313,7 +313,7 @@ class SimpleicalHelper
             if (false === strrpos($key,'_')) {
                 $obj = new \stdClass;
                 $obj->value = $key;
-                $obj->label = $defaultLayoutsTranslations[strtolower($key)] ?? (ucfirst(strtr($key, ['-' => ' '])));
+                $obj->label = $defaultLayoutsTranslations[$key] ?? (ucfirst(strtr($key, ['-' => ' '])));
                 $lfns[] = $obj;
             }
         }
