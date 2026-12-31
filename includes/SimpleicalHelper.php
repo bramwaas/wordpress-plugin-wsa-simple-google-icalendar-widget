@@ -491,14 +491,12 @@ class SimpleicalHelper
      */
     static function render_blockv2($block_attributes, $content = null, $block = null)
     {
-        if ('rest_ph' == $attributes['wptype']){
-            echo wp_kses(SimpleicalHelper::render_ph_block($attributes),'post');
+        if (isset($block_attributes['wptype']) && 'rest_ph' == $block_attributes['wptype']){
+            echo wp_kses(SimpleicalHelper::render_ph_block($block_attributes),'post');
         }else {
-            echo wp_kses(SimpleicalHelper::render_block($attributes),'post');
+            echo wp_kses(SimpleicalHelper::render_block($block_attributes),'post');
         }
-        
     }
-    
     /**
      * Widget init register legacy widget
      *
