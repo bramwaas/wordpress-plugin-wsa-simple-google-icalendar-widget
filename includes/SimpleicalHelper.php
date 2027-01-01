@@ -9,7 +9,7 @@
  * @link https://github.com/bramwaas/wordpress-plugin-wsa-simple-google-calendar-widget
  * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Gutenberg Block functions since v2.1.2 also used for widget.
- * Version: 3.3.2 20261230
+ * Version: 3.3.2 20270101
  * 2.6.0 improve security by following Plugin Check recommendations; Moved functions common with Joomla to top.
  rename SimpleicalBlock to SimpleicalHelper and register widget in this class.
  Replace echo by $secho in &$secho param a.o. in display_block, to simplify escaping output by replacing multiple echoes by one.
@@ -29,7 +29,7 @@
  * 3.3.0 Simplify code by using the same content on both the server side and the client side.
  The title is part of the content and is rendered via JavaScript, exactly as it would be in a server-side block.
  * 3.3.1 only use render_ph_block when necessary (wp_type = 'rest_ph') so no reason to reassign wp_type.
- * 3.3.2 stricter validation of lay-out include files. Only accept names that are available in the designated layout folders.
+ * 3.3.2 stricter validation of lay-out include files. Only accept names that are available in the designated layout folders. solved issue in wp5 editor.
  */
 namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
@@ -491,10 +491,11 @@ class SimpleicalHelper
      */
     static function render_blockv2($block_attributes, $content = null, $block = null)
     {
-        if (isset($block_attributes['wptype']) && 'rest_ph' == $block_attributes['wptype']){
-            echo wp_kses(SimpleicalHelper::render_ph_block($block_attributes),'post');
+        if (!isset($block_attributes['wptype']))   $block_attributes['wptype'] = 'block';
+        if ( 'rest_ph' == $block_attributes['wptype']){
+            return wp_kses(SimpleicalHelper::render_ph_block($block_attributes),'post');
         }else {
-            echo wp_kses(SimpleicalHelper::render_block($block_attributes),'post');
+            return wp_kses(SimpleicalHelper::render_block($block_attributes),'post');
         }
     }
     /**
