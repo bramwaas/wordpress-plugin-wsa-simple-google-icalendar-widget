@@ -30,6 +30,7 @@
  The title is part of the content and is rendered via JavaScript, exactly as it would be in a server-side block.
  * 3.3.1 only use render_ph_block when necessary (wp_type = 'rest_ph') so no reason to reassign wp_type.
  * 3.3.2 stricter validation of lay-out include files. Only accept names that are available in the designated layout folders. solved issue in wp5 editor.
+ Encode square brackets (of possible shortcodes) in the finished block output.  
  */
 namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
@@ -493,10 +494,11 @@ class SimpleicalHelper
     {
         if (!isset($block_attributes['wptype']))   $block_attributes['wptype'] = 'block';
         if ( 'rest_ph' == $block_attributes['wptype']){
-            return wp_kses(SimpleicalHelper::render_ph_block($block_attributes),'post');
+            $secho = wp_kses(SimpleicalHelper::render_ph_block($block_attributes),'post');
         }else {
-            return wp_kses(SimpleicalHelper::render_block($block_attributes),'post');
+            $secho = wp_kses(SimpleicalHelper::render_block($block_attributes),'post');
         }
+        return strtr( $secho, array( '[' => '&#091;', ']' => '&#093;' ) ); 
     }
     /**
      * Widget init register legacy widget

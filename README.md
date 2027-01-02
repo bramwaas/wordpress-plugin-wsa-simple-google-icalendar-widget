@@ -260,7 +260,7 @@ This project is licensed under the [GNU GPL](http://www.gnu.org/licenses/old-lic
 * require WP 5.9 so that I can remove older code.         
 
 == Changelog ==
-* 3.3.2 stricter validation of lay-out include files.
+* 3.3.2 stricter validation of lay-out include files. Solve wp5 block editor issue. Encode square brackets (of possible shortcodes) in the finished block output.
 * 3.3.1 after issue 'Latest update kills DilloLatest update kills Dillo' (caused by alway using REST/javascript) reported by @gonzob only use render_ph_block when necessary.
 * 3.3.0 added property URL in link tag for summary, simplified switch for processing properties and added property URL in IcsParser. Simplify code by  
  using the same content on both the server side and the client side. The title is part of the content and is rendered via JavaScript, exactly as it would be in a server-side block.   

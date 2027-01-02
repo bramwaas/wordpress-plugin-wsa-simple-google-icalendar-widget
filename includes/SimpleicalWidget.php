@@ -20,7 +20,7 @@
  * 3.1.4 remove single htmlspecialchars validation that broke url with & in it .
  * 3.2.0 layout options from getLayoutFiles().  
  * 3.3.0 added property URL in tag for summary  
- * 3.3.2
+ * 3.3.2 Encode square brackets (of possible shortcodes) in the finished block output.
  */
 namespace WaasdorpSoekhan\WP\Plugin\SimpleGoogleIcalendarWidget;
 // no direct access
@@ -134,7 +134,9 @@ class SimpleicalWidget extends \WP_Widget
             }
             // end lay-out block
             $secho .= $args['after_widget'];
-            echo wp_kses($secho, 'post');
+            $secho = wp_kses($secho, 'post');
+            echo strtr( $secho, array( '[' => '&#091;', ']' => '&#093;' ) );
+            
         }
         /**
          * Sanitize widget form values as they are saved.
